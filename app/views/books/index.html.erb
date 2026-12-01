@@ -1,0 +1,50 @@
+<div class="container px-5 px-sm-0 mt-4">
+  <% if @book.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@book.errors.count, "error") %> prohibited this obj from being saved:</h2>
+      <ul>
+        <% @book.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row">
+
+    <!-- 左側：サイドバー（User info / New book） -->
+    <div class="col-md-3">
+      <%= render "sidebar", user: Current.user, new_book: @book %>
+    </div>
+
+    <!-- 右側：投稿一覧 -->
+    <div class="col-md-8 offset-md-1">
+      <h2>Books</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Title</th>
+            <th>Opinion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @books.each do |book| %>
+            <tr>
+              <td>
+                <% if book.user.present? %>
+                  <%= link_to user_path(book.user) do %>
+                    <%= image_tag book.user.get_profile_image(80, 80) %>
+                  <% end %>
+                <% end %>
+              </td>
+              <td><%= link_to book.title, book_path(book) %></td>
+              <td><%= book.body %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

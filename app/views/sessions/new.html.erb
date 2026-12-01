@@ -1,0 +1,26 @@
+<div class="container">
+  <div class="row">
+    <div class="col-sm-12 col-md-8 col-lg-5 px-5 px-sm-0">
+      <h2>Log in</h2>
+
+      <%= form_with url: session_path, local: true do |f| %>
+        <div class="field mb-3">
+          <%= f.label :name, "Name", class: "form-label" %><br>
+          <%= f.text_field :name, autofocus: true, class: "form-control" %>
+        </div>
+
+        <div class="field mb-3">
+          <%= f.label :password, "Password", class: "form-label" %><br>
+          <%= f.password_field :password, class: "form-control" %>
+        </div>
+
+        <div class="actions mb-3">
+          <%= f.submit "Log in", class: "btn btn-primary btn-sm" %>
+        </div>
+      <% end %>
+
+      <%= link_to "Sign up", new_user_path %><br>
+      <%= link_to "Forgot your password?", new_password_path if defined?(new_password_path) %>
+    </div>
+  </div>
+</div>
