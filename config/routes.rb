@@ -1,11 +1,17 @@
 Rails.application.routes.draw do
+  get "favorites/create"
+  get "favorites/destroy"
   root to: "homes#top"
   get "home/about" => "homes#about", as:"about"
 
   resource :session
+
   resources :passwords, param: :token
 
-  resources :books, only: [:new, :create, :index, :show, :edit, :update, :destroy]
+  resources :books, only: [:new, :create, :index, :show, :edit, :update, :destroy] do
+    resource :favorite, only: [:create, :destroy]
+  end
+
   resources :users, only: [:new, :create, :index, :show,  :edit, :update], path: 'users', path_names: { new: 'sign_up' }
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
