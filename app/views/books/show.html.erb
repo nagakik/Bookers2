@@ -54,6 +54,9 @@
         <% end %>
       </div>
       <div>
+        <% if flash[:alert].present? %>
+          <p><%= flash[:alert] %></p>
+        <% end %>
         <%= form_with model: [@book, @book_comment] do |f| %>
           <%= f.text_area :comment, rows: '5', placeholder: "コメントをここに" %>
           <%= f.submit "送信する" %>
