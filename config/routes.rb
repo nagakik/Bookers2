@@ -9,7 +9,8 @@ Rails.application.routes.draw do
   resources :passwords, param: :token
 
   resources :books, only: [:new, :create, :index, :show, :edit, :update, :destroy] do
-    resource :favorite, only: [:create, :destroy]
+    resource :favorite, only: [:create, :destroy] 
+    resources :book_comments, only: [:create, :destroy]
   end
 
   resources :users, only: [:new, :create, :index, :show,  :edit, :update], path: 'users', path_names: { new: 'sign_up' }
