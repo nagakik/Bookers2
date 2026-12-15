@@ -1,0 +1,3 @@
+<%= turbo_stream.update "favorite_#{@book.id}" do %>
+  <% render "favorites/favorite_btn", book: @book %>
+<% end %>
